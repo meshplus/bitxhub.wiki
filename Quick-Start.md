@@ -1,6 +1,3 @@
-# Quick Start
-#work/bitxhub
-
 我们提供了脚本来快速启动Fabric应用链，跨链网关和中继链。
 
 在开始之前你至少需要准备两台机器来部署应用链。
@@ -19,14 +16,14 @@ wget https://github.com/meshplus/bitxhub/raw/master/scripts/quick_start/ffn.sh
 
 启动fabric网络：
 
-**注意：**脚本运行过程中按照提示进行确认即可。
+**注意：** 脚本运行过程中按照提示进行确认即可。
 
 ```shell
 bash ffn.sh down // 如果本地已经有Fabric网络运行，需要先关闭，如果没有可以不运行该命令
 bash ffn.sh up
 ```
 
-**注意：**命令执行完，会在当前目录生成一个`crypto-config`文件夹，后面的`chaincode.sh`和 `fabric_pier.sh`需要在执行目录下存在`crypto-config`。
+**注意：** 命令执行完，会在当前目录生成一个`crypto-config`文件夹，后面的`chaincode.sh`和 `fabric_pier.sh`需要在执行目录下存在`crypto-config`。
 
 
 ## 部署跨链合约
@@ -75,7 +72,7 @@ bash scripts/prepare.sh
 make cluster
 ```
 
-**注意：**`make cluster`启动会使用`tmux`进行分屏，所以在命令执行过程中，最好不要进行终端切换。
+**注意：** `make cluster`启动会使用`tmux`进行分屏，所以在命令执行过程中，最好不要进行终端切换。
 
 # 启动跨链网关
 
@@ -100,7 +97,7 @@ bash fabric_pier.sh start <bitxhub_addr> <fabric_ip> <pprof_port>
 bash fabric_pier.sh id
 ```
 
-**注意：**后面跨链交易命令需要该值
+**注意：** 后面跨链交易命令需要该值
 
 # 跨链转账
 使用**部署跨链合约**章节中下载的`chaincode.sh`进行相关`chaincode`调用。
@@ -129,4 +126,4 @@ bash chaincode.sh interchain_transfer <fabric_ip> <target_appchain_id>
 bash chaincode.sh get_balance <fabric_ip>
 ```
 
-**注意：** chaincode.sh调用不同的fabric，需要不同的`crypto-config`，注意区分。
+**注意：** `chaincode.sh`调用不同的fabric，需要不同的`crypto-config`，注意区分。`
