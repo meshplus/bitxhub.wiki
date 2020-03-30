@@ -81,7 +81,7 @@ make cluster
 Download the related script(fabric_pier.sh):
 
 ```shell
-wget https://github.com/meshplus/bitxhub/raw/master/scripts/quick_start/fabric_pir.sh
+wget https://github.com/meshplus/bitxhub/raw/master/scripts/quick_start/fabric_pier.sh
 ```
 
 Copy `crypto-config` into the present directory, run the following commands to start the pier:
