@@ -53,7 +53,7 @@ bash chaincode.sh get_balance <fabric_ip>
 
 # Start BitXhub
 
-BitXHub relies on [golang](https://golang.org/) 和[tmux](https://github.com/tmux/tmux/wiki). Please install the software before start.
+BitXHub relies on [golang](https://golang.org/) and [tmux](https://github.com/tmux/tmux/wiki). Please install the software before start.
 
 Use commands below to clone the project:
 
