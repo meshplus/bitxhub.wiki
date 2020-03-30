@@ -19,7 +19,7 @@ Start Fabric network:
 **Noting:** Follow the instruction and confirm the config during script running.
 
 ```shell
-bash ffn.sh down // If a local Fabric network is already running, you need to shut it down first. Otherwise, Ignore the command 
+bash ffn.sh down // If a local Fabric network is already running, shut it down first. Otherwise, ignore the command 
 bash ffn.sh up
 ```
 
@@ -43,7 +43,7 @@ bash chaincode.sh install <fabric_ip>
 
 This command will deploy three `chaincode`(`broker`, `transfer`, and`data_swapper`) on the Fabric network.
 
-After deploying, you can use the following command to check whether the deploying is success. 
+After deploying, use the following command to check whether the deploying is success. 
 
 ```shell
 // The previous step init an account called Alice which has 1000 balance.
