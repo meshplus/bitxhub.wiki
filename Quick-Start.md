@@ -130,5 +130,4 @@ We query the balance of Alice on both app-chains:
 bash chaincode.sh get_balance <fabric_ip>
 ```
 
-**注意：** `chaincode.sh`调用不同的fabric，需要不同的`crypto-config`，注意区分。`
 **Noting:** `chaincode.sh` calls the different Fabric networks, which means the different `crypto-config` folders are required. Attention the differentiation
