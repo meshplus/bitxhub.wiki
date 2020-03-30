@@ -79,7 +79,7 @@ make cluster
 下载相关的脚本（fabric_pier.sh）：
 
 ```shell
-wget https://github.com/meshplus/bitxhub/raw/master/scripts/quick_start/fabric_pir.sh
+wget https://github.com/meshplus/bitxhub/raw/master/scripts/quick_start/fabric_pier.sh
 ```
 
 拷贝`crypto-config`到当前目录，执行以下命令即可启动跨链网关：
