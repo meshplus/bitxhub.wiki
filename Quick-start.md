@@ -74,7 +74,7 @@ make cluster
 
 **注意：** `make cluster`启动会使用`tmux`进行分屏，所以在命令执行过程中，最好不要进行终端切换。
 
-# 启动跨链网关
+## 启动跨链网关
 
 下载相关的脚本（fabric_pier.sh）：
 
@@ -99,7 +99,7 @@ bash fabric_pier.sh id
 
 **注意：** 后面跨链交易命令需要该值
 
-# 跨链转账
+## 跨链转账
 使用**部署跨链合约**章节中下载的`chaincode.sh`进行相关`chaincode`调用。
 
 1. 查询Alice余额
