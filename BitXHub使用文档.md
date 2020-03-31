@@ -1,8 +1,9 @@
 ## 准备工作
 
-BitXHub使用[golang](https://golang.org/doc/install)开发，版本要求1.13以上。
+BitXHub使用[**golang**](https://golang.org/doc/install)开发，版本要求1.13以上。
 
 如果你想在本地或者服务器上运行BitXHub，你需要在机器上安装有以下的依赖：
+
 [__packr__](https://github.com/gobuffalo/packr)、[__gomock__](https://gist.github.com/thiagozs/4276432d12c2e5b152ea15b3f8b0012e#installation)、[__mockgen__](https://gist.github.com/thiagozs/4276432d12c2e5b152ea15b3f8b0012e#installation)
 
 可以通过下面的命令，快速按照依赖：
