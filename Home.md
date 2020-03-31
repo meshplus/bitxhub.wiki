@@ -1,1 +1,37 @@
-Welcome to the bitxhub wiki!
+
+# 快速上手
+
+通过[该文档](https://github.com/meshplus/bitxhub/wiki/%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)的步骤快速搭建相关环境，体验2个应用链间的跨链互操作。
+
+# 使用流程
+
+如果想自己搭建相关的跨链环境，那么具体使用流程如下：
+
+## 环境准备
+
+### 部署中继链
+
+参考[BitXHub使用文档](https://github.com/meshplus/bitxhub/wiki/BitXHub%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)进行中继链的部署。
+
+### 部署跨链网关
+
+参考[Pier使用文档](https://github.com/meshplus/pier/wiki/Pier%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)进行跨链网关的部署。
+跨链网关启动前需要先进行应用链的注册、验证规则的部署和跨链管理合约的部署。
+
+**1. 注册应用链**
+
+参考[应用链的注册](https://github.com/meshplus/pier/wiki/Pier%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3#%E5%BA%94%E7%94%A8%E9%93%BE%E6%B3%A8%E5%86%8C)文档进行相应应用链的注册。
+
+**2. 部署验证规则**
+
+参考[部署验证规则](https://github.com/meshplus/pier/wiki/Pier%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3#%E9%83%A8%E7%BD%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%88%99)文档进行验证规则的部署，目前我们只提供了fabric验证规则的样例，如果需要接入其他的区块链，那么需要自己进行相应验证规则的编写，具体的细节可以参考[验证引擎规则编写](https://github.com/meshplus/bitxhub/wiki/%E9%AA%8C%E8%AF%81%E5%BC%95%E6%93%8E%E8%A7%84%E5%88%99%E7%BC%96%E5%86%99)文档。
+
+**3. 部署跨链管理合约**
+
+目前我们提供了fabric跨链管理合约的样例，如果需要接入不同区块链，那么需要自己进行相应跨链管理合约的编写，具体的细节可以参考[跨链合约编写文档](https://github.com/meshplus/bitxhub/wiki/%E8%B7%A8%E9%93%BE%E5%90%88%E7%BA%A6%E7%BC%96%E5%86%99%E6%96%87%E6%A1%A3)。
+
+## 跨链操作指南
+
+### 改造业务合约
+
+已有的业务合约如果想跨链，那么需要参考我们的[跨链合约编写文档](https://github.com/meshplus/bitxhub/wiki/%E8%B7%A8%E9%93%BE%E5%90%88%E7%BA%A6%E7%BC%96%E5%86%99%E6%96%87%E6%A1%A3)进行相应的改造
