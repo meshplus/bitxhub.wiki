@@ -1,10 +1,12 @@
-We provide scripts for quick starting Fabric, Piers, and relay-chain.
+We provide scripts for a quick interchain demo between Fabric chains, which 
+
+include deploy and start Fabric blockchain, interchain gateway(Piers), and relay-chain(BitXHub).
 
 Before starting, At least two machines are required for deploying app-chains.
 
 ## Deploying Fabric Network
 
-Before running the interchain network, the necessary software like Golang and Docker should be installed. Make sure that the environment variables such as $GOPATH, $GOBIN are set correctly.
+Before running the interchain network, the necessary software like Golang and Docker should be installed. Make sure that the environment variables such as `$GOPATH`, `$GOBIN` are set correctly.
 
 After the above software is installed, we provide scripts to install and start a simple Fabric network.
 
@@ -53,7 +55,8 @@ bash chaincode.sh get_balance <fabric_ip>
 
 # Start BitXhub
 
-BitXHub relies on [golang](https://golang.org/) and [tmux](https://github.com/tmux/tmux/wiki). Please install the software before start.
+BitXHub start script relies on [golang](https://golang.org/) and [tmux](https://github.com/tmux/tmux/wiki). Please 
+install the software before start.
 
 Use commands below to clone the project:
 
@@ -76,7 +79,7 @@ make cluster
 
 **Noting:** `make cluster` will use `tmux` to split the screen. Thus, during commands processing, better not switch the terminal.
 
-## Start Pier
+## Start interchain gateway
 
 Download the related script(fabric_pier.sh):
 
