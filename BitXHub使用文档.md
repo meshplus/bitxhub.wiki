@@ -1,10 +1,17 @@
-## 编译
+## 准备工作
 
-编译之前，使用下面命令安装`bitxhub`的依赖
+BitXHub使用[golang](https://golang.org/doc/install)开发，版本要求1.13以上。
+
+如果你想在本地或者服务器上运行BitXHub，你需要在机器上安装有以下的依赖：
+[__packr__](https://github.com/gobuffalo/packr)、[__gomock__](https://gist.github.com/thiagozs/4276432d12c2e5b152ea15b3f8b0012e#installation)、[__mockgen__](https://gist.github.com/thiagozs/4276432d12c2e5b152ea15b3f8b0012e#installation)
+
+可以通过下面的命令，快速按照依赖：
 
 ```bash
 bash scripts/prepare.sh
 ```
+
+## 编译
 
 编译bitxhub：
 
@@ -46,7 +53,7 @@ bash solo.sh
 
 ## 本地快速启动4节点
 
-BitXHub依赖于[golang](https://golang.org/) 和[tmux](https://github.com/tmux/tmux/wiki)，需要提前进行安装。
+本地快速启动脚本依赖于[tmux](https://github.com/tmux/tmux/wiki)，需要提前进行安装。
 
 使用下面的命令克隆项目：
 
