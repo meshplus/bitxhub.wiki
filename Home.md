@@ -1,7 +1,7 @@
 
 # 快速上手
 
-通过[该文档](https://github.com/meshplus/bitxhub/wiki/%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)的步骤快速搭建相关环境，体验2个应用链间的跨链互操作。
+通过[该文档](https://github.com/meshplus/bitxhub/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)的步骤快速搭建相关环境，体验2个应用链间的跨链互操作。
 
 # 使用流程
 
