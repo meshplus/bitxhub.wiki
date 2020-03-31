@@ -6,7 +6,7 @@ BitXHub使用[**golang**](https://golang.org/doc/install)开发，版本要求1.
 
 [__packr__](https://github.com/gobuffalo/packr)、[__gomock__](https://gist.github.com/thiagozs/4276432d12c2e5b152ea15b3f8b0012e#installation)、[__mockgen__](https://gist.github.com/thiagozs/4276432d12c2e5b152ea15b3f8b0012e#installation)
 
-可以通过下面的命令，快速按照依赖：
+可以通过下面的命令，快速安装依赖：
 
 ```bash
 bash scripts/prepare.sh
