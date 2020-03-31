@@ -4,7 +4,7 @@ include deploy and start Fabric blockchain, interchain gateway(Piers), and relay
 
 Before starting, At least two machines are required for deploying app-chains.
 
-## Deploying Fabric Network
+## Deploy Fabric Network
 
 Before running the interchain network, the necessary software like Golang and Docker should be installed. Make sure that the environment variables such as `$GOPATH`, `$GOBIN` are set correctly.
 
