@@ -1,8 +1,6 @@
-We provide scripts for a quick interchain demo between Fabric chains, which 
+We provide scripts for a quick interchain demo between two Fabric chains, which 
 
 include deploy and start Fabric blockchain, interchain gateway(Piers), and relay-chain(BitXHub).
-
-Before starting, At least two machines are required for deploying app-chains.
 
 ## Deploy Fabric Network
 
@@ -21,11 +19,12 @@ Start Fabric network:
 **Noting:** Follow the instruction and confirm the config during script running.
 
 ```shell
-bash ffn.sh down // If a local Fabric network is already running, shut it down first. Otherwise, ignore the command 
-bash ffn.sh up
+bash ffn.sh down // If local Fabric network is already running, shut it down first. Otherwise, ignore the command 
+
+bash ffn.sh up // Start two Fabric network(appchain A and B).
 ```
 
-**Noting:** After the script running, there will be a `crypto-config` created in the present directory. The `chaincode.sh` and `fabric_pier.sh` showed below require the `crypto-config` folder placed in the executing directory.
+**Noting:** After the script running, there will be `crypto-config` and `crypto-configB` created in the present directory, The `chaincode.sh` and `fabric_pier.sh` showed below require the folders placed in the executing directory.
 
 
 ## Deploy Interchain Contract
@@ -36,11 +35,13 @@ Download `chaincode` script(chaincode.sh):
 wget https://github.com/meshplus/bitxhub/raw/master/scripts/quick_start/chaincode.sh
 ```
 
-Copy `crypto-config` folder into the present directory, and run the following commands:
+Copy `crypto-config` and `crypto-configB` folder into the present directory, and run the following commands:
 
 ```shell
-// <fabric_ip>: Set the ip where Fabirc locates, the default is localhost
-bash chaincode.sh install <fabric_ip>
+// -c: Special configurations file for connecting to the fabric network, the default is config.yaml.
+bash chaincode.sh install //appchain A deploys chaincode
+
+bash chaincode.sh install -c 'configB.yaml' //appchain B deploys chaincode
 ```
 
 This command will deploy three `chaincode`(`broker`, `transfer`, and`data_swapper`) on the Fabric network.
@@ -48,9 +49,26 @@ This command will deploy three `chaincode`(`broker`, `transfer`, and`data_swappe
 After deploying, use the following command to check whether the deploying is success. 
 
 ```shell
-// The previous step init an account called Alice which has 1000 balance.
-// <fabric_ip>: Set the ip where Fabirc locates, the default is localhost
-bash chaincode.sh get_balance <fabric_ip>
+// The previous step init an account called Alice which has 10000 balance.
+// Query Alice's balance in appchain A.
+// -c: Special configurations file for connecting to the fabric network, the default is config.yaml.
+bash chaincode.sh get_balance -c 'config.yaml' 
+****************************************************************************************************
+***** |  Response[0]: //peer0.org2.example.com
+***** |  |  Payload: 10000
+***** |  Response[1]: //peer1.org2.example.com
+***** |  |  Payload: 10000
+****************************************************************************************************
+
+
+// Query Alice's balance in appchain B.
+bash chaincode.sh get_balance -c 'configB.yaml' 
+****************************************************************************************************
+***** |  Response[0]: //peer0.org2.example1.com
+***** |  |  Payload: 10000
+***** |  Response[1]: //peer1.org2.example1.com
+***** |  |  Payload: 10000
+****************************************************************************************************
 ```
 
 # Start BitXhub
@@ -87,19 +105,31 @@ Download the related script(fabric_pier.sh):
 wget https://github.com/meshplus/bitxhub/raw/master/scripts/quick_start/fabric_pier.sh
 ```
 
-Copy `crypto-config` into the present directory, run the following commands to start the pier:
+Run the following commands to start the pier:
 
 ```shell
-// <bitxhub_addr>: The GRPC address of relay-chain, the default is localhost:60011
-// <fabirc_ip>: The ip address of Fabric, the default is localhost
-// <pprof_port>: The port of pprof, the default is 44555
-bash fabric_pier.sh start <bitxhub_addr> <fabric_ip> <pprof_port>
+// Start the interchain gateway to connect the app-chain A and BitXHub.
+// -r: interchain gateway startup directory, default is .pier directory.
+// -c: fabric organization certificate directory, the default is crypto-config.
+// -g: Specify the configuration file for fabric cli connection, the default is config.yaml.
+// -p: start port of the interchain gateway, the default is 8987.
+// -b: GRPC address of the relay chain, the default is localhost: 60011.
+// -o: pprof port, default is 44555.
+bash fabric_pier.sh start -r '.pier' -c 'crypto-config'  -g 'config.yaml' -p 8987 -b 'localhost:60011' -o 44555
+
+
+// Start the interchain gateway to connect the app-chain B and BitXHub.
+bash fabric_pier.sh start -r '.pierB' -c 'crypto-configB'  -g 'configB.yaml' -p 8988 -b 'localhost:60011' -o 44556
 ```
 
 Using the following commands to get the corresponding ID of the appchain which connected to the pier.
 
 ```shell
-bash fabric_pier.sh id
+//ID of appchain A
+bash fabric_pier.sh id -r '.pier'
+
+//ID of appchain B
+bash fabric_pier.sh id -r '.pierB'
 ```
 
 **Noting:** The interchain commands require the ID.
@@ -111,18 +141,34 @@ Using the `chaincode.sh` which downloaded in **Deploy Interchain Contract** sect
 1. Query the balance of Alice
 
 ```shell
-// <fabric_ip>: Set the ip where Fabirc locates, the default is localhost
-bash chaincode.sh get_balance <fabric_ip>
+// Query Alice's balance in appchain A
+// -c：Specify the configuration file for fabric cli connection, the default is config.yaml.
+****************************************************************************************************
+***** |  Response[0]: //peer0.org2.example.com
+***** |  |  Payload: 10000
+***** |  Response[1]: //peer1.org2.example.com
+***** |  |  Payload: 10000
+****************************************************************************************************
+
+
+// Query Alice's balance in appchain B
+bash chaincode.sh get_balance -c 'configB.yaml'.
+****************************************************************************************************
+***** |  Response[0]: //peer0.org2.example1.com
+***** |  |  Payload: 10000
+***** |  Response[1]: //peer1.org2.example1.com
+***** |  |  Payload: 10000
+****************************************************************************************************
 ```
 
 2. Send an interchain balance transaction
 
-The following commands will transfer one Alice's token from one chain to another. 
+The following commands will transfer one Alice's token from one appchain to another. 
 
 ```shell
-// <fabric_ip>: Set the ip where Fabirc locates, the default is localhost
-// <target_appchain_id> the ID of receiving chain (we got this variable in previous section)
-bash chaincode.sh interchain_transfer <fabric_ip> <target_appchain_id>
+// -c：Specify the configuration file for fabric cli connection, the default is config.yaml.
+// -t: ID of destination chain (ID of appchain B)
+bash chaincode.sh interchain_transfer -c 'config.yaml' -t <target_appchain_id>
 ```
 
 3. Query Balance
@@ -130,7 +176,23 @@ bash chaincode.sh interchain_transfer <fabric_ip> <target_appchain_id>
 We query the balance of Alice on both app-chains:
 
 ```shell
-bash chaincode.sh get_balance <fabric_ip>
+// Query Alice's balance in the appchain A and find that the balance is less than a dollar.
+// -c：Specify the configuration file for fabric cli connection, the default is config.yaml.
+****************************************************************************************************
+***** |  Response[0]: //peer0.org2.example.com
+***** |  |  Payload: 9999
+***** |  Response[1]: //peer1.org2.example.com
+***** |  |  Payload: 9999
+****************************************************************************************************
+
+
+// Query Alice's balance in the application appchain B and find that the balance is one yuan more.
+bash chaincode.sh get_balance -c 'configB.yaml'
+****************************************************************************************************
+***** |  Response[0]: //peer0.org2.example1.com
+***** |  |  Payload: 10001
+***** |  Response[1]: //peer1.org2.example1.com
+***** |  |  Payload: 10001
 ```
 
 **Noting:** `chaincode.sh` calls the different Fabric networks, which means the different `crypto-config` folders are required. Attention the differentiation
