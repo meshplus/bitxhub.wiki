@@ -176,7 +176,7 @@ bash chaincode.sh interchain_transfer -c 'config.yaml' -t <target_appchain_id>
 We query the balance of Alice on both app-chains:
 
 ```shell
-// Query Alice's balance in the appchain A and find that the balance is less than a dollar.
+// Query Alice's balance in the appchain A and find the balance reduced by a dollar.
 // -c：Specify the configuration file for fabric cli connection, the default is config.yaml.
 ****************************************************************************************************
 ***** |  Response[0]: //peer0.org2.example.com
@@ -186,7 +186,7 @@ We query the balance of Alice on both app-chains:
 ****************************************************************************************************
 
 
-// Query Alice's balance in the application appchain B and find that the balance is one yuan more.
+// Query Alice's balance in the application appchain B and find that the balance increased by a dollar.
 bash chaincode.sh get_balance -c 'configB.yaml'
 ****************************************************************************************************
 ***** |  Response[0]: //peer0.org2.example1.com
