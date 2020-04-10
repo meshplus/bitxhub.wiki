@@ -199,6 +199,7 @@ bash chaincode.sh get_balance -c 'configB.yaml'
 ***** |  |  Payload: 10001
 ***** |  Response[1]: //peer1.org2.example1.com
 ***** |  |  Payload: 10001
+****************************************************************************************************
 ```
 
 **Noting:** `chaincode.sh` calls the different Fabric networks, which means the different `crypto-config` folders are required. Attention the differentiation
