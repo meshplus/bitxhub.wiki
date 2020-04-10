@@ -6,7 +6,7 @@ include deploy and start Fabric blockchain, interchain gateway(Piers), and relay
 
 Before running the interchain network, the necessary software like Golang and Docker should be installed. Make sure that the environment variables such as `$GOPATH`, `$GOBIN` are set correctly.
 
-After the above software is installed, we provide scripts to install and start a simple Fabric network.
+After the above software is installed, we provide scripts to install and start two simple Fabric network.
 
 Download and start Fabric network script(ffn.sh).
 
