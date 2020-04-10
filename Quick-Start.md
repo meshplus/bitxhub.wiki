@@ -19,9 +19,11 @@ Start Fabric network:
 **Noting:** Follow the instruction and confirm the config during script running.
 
 ```shell
-bash ffn.sh down // If local Fabric network is already running, shut it down first. Otherwise, ignore the command 
+// If local Fabric network is already running, shut it down first. Otherwise, ignore the command.
+bash ffn.sh down  
 
-bash ffn.sh up // Start two Fabric network(appchain A and B).
+// Start two Fabric network(appchain A and B).
+bash ffn.sh up 
 ```
 
 **Noting:** After the script running, there will be `crypto-config` and `crypto-configB` created in the present directory, The `chaincode.sh` and `fabric_pier.sh` showed below require the folders placed in the executing directory.
@@ -38,10 +40,12 @@ wget https://github.com/meshplus/bitxhub/raw/master/scripts/quick_start/chaincod
 Copy `crypto-config` and `crypto-configB` folder into the present directory, and run the following commands:
 
 ```shell
+// appchain A deploys chaincode
 // -c: Special configurations file for connecting to the fabric network, the default is config.yaml.
-bash chaincode.sh install //appchain A deploys chaincode
+bash chaincode.sh install 
 
-bash chaincode.sh install -c 'configB.yaml' //appchain B deploys chaincode
+//appchain B deploys chaincode
+bash chaincode.sh install -c 'configB.yaml' 
 ```
 
 This command will deploy three `chaincode`(`broker`, `transfer`, and`data_swapper`) on the Fabric network.
@@ -49,8 +53,8 @@ This command will deploy three `chaincode`(`broker`, `transfer`, and`data_swappe
 After deploying, use the following command to check whether the deploying is success. 
 
 ```shell
-// The previous step init an account called Alice which has 10000 balance.
 // Query Alice's balance in appchain A.
+// The previous step init an account called Alice which has 10000 balance.
 // -c: Special configurations file for connecting to the fabric network, the default is config.yaml.
 bash chaincode.sh get_balance -c 'config.yaml' 
 ****************************************************************************************************
