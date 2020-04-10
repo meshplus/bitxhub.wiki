@@ -147,6 +147,7 @@ Using the `chaincode.sh` which downloaded in **Deploy Interchain Contract** sect
 ```shell
 // Query Alice's balance in appchain A
 // -c：Specify the configuration file for fabric cli connection, the default is config.yaml.
+bash chaincode.sh get_balance -c 'config.yaml'
 ****************************************************************************************************
 ***** |  Response[0]: //peer0.org2.example.com
 ***** |  |  Payload: 10000
@@ -182,6 +183,7 @@ We query the balance of Alice on both app-chains:
 ```shell
 // Query Alice's balance in the appchain A and find the balance reduced by a dollar.
 // -c：Specify the configuration file for fabric cli connection, the default is config.yaml.
+bash chaincode.sh get_balance -c 'config.yaml'
 ****************************************************************************************************
 ***** |  Response[0]: //peer0.org2.example.com
 ***** |  |  Payload: 9999
