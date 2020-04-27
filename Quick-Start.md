@@ -90,6 +90,7 @@ BitXHub also relies on some small tools, use commands below to install:
 
 ```shell
 cd bitxhub
+git checkout v1.0.0-rc2
 bash scripts/prepare.sh 
 ```
 
