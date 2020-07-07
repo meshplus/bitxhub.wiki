@@ -53,35 +53,33 @@ make raft
 从下面的链接获取BitXHub的zip包
 
 ```none
-wget https://github.com/meshplus/bitxhub/releases/download/v1.0.0-rc2/build_linux-amd64_v1.0.0-rc2.tar.gz
+wget https://github.com/meshplus/bitxhub/releases/download/v1.0.0-rc1/build_linux-amd64_v1.0.0-rc1.tar.gz
 ```
 
 运行下面的命令，将安装包传到服务器上
 
 ```shell
-scp build_linux-amd64_v1.0.0-rc2.tar.gz bitxhub@node1:~
-tar xvf build_linux-amd64_v1.0.0-rc2.tar.gz
+scp build_linux-amd64_v1.0.0-rc1.tar.gzz bitxhub@node1:~
+tar xvf build_linux-amd64_v1.0.0-rc1.tar.gz
 ```
 
 解压完成之后，会看到如下build目录
 
 ```javascript
-./
+.
 ├── addresses
 ├── agency.cert
 ├── agency.priv
 ├── bitxhub
 ├── ca.cert
 ├── ca.priv
+├── libwasmer.so
 ├── node1
 │   ├── README.md
 │   ├── api
 │   ├── bitxhub.toml
-│   ├── certs
-│   │   ├── agency.cert
-│   │   ├── ca.cert
-│   │   ├── node.cert
-│   │   └── node.priv
+│   ├── certs/
+│   ├── genesis.json
 │   ├── network.toml
 │   ├── order.toml
 │   ├── plugins
@@ -90,11 +88,8 @@ tar xvf build_linux-amd64_v1.0.0-rc2.tar.gz
 │   ├── README.md
 │   ├── api
 │   ├── bitxhub.toml
-│   ├── certs
-│   │   ├── agency.cert
-│   │   ├── ca.cert
-│   │   ├── node.cert
-│   │   └── node.priv
+│   ├── certs/
+│   ├── genesis.json
 │   ├── network.toml
 │   ├── order.toml
 │   ├── plugins
@@ -103,11 +98,8 @@ tar xvf build_linux-amd64_v1.0.0-rc2.tar.gz
 │   ├── README.md
 │   ├── api
 │   ├── bitxhub.toml
-│   ├── certs
-│   │   ├── agency.cert
-│   │   ├── ca.cert
-│   │   ├── node.cert
-│   │   └── node.priv
+│   ├── certs/
+│   ├── genesis.json
 │   ├── network.toml
 │   ├── order.toml
 │   ├── plugins
@@ -116,17 +108,15 @@ tar xvf build_linux-amd64_v1.0.0-rc2.tar.gz
 │   ├── README.md
 │   ├── api
 │   ├── bitxhub.toml
-│   ├── certs
-│   │   ├── agency.cert
-│   │   ├── ca.cert
-│   │   ├── node.cert
-│   │   └── node.priv
+│   ├── certs/
+│   ├── genesis.json
 │   ├── network.toml
 │   ├── order.toml
 │   ├── plugins
 │   └── start.sh
 ├── pids
-└── raft.so
+├── raft.so
+└── solo.so
 ```
 
 ## 1.2 修改配置文件
