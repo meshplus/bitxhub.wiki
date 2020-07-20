@@ -11,7 +11,7 @@ After the above software is installed, we provide scripts to install and start t
 Download and start Fabric network script(ffn.sh).
 
 ```shell
-wget https://github.com/meshplus/bitxhub/raw/master/scripts/quick_start/ffn.sh
+wget https://github.com/meshplus/goduck/raw/master/scripts/quick_start/ffn.sh
 ```
 
 Start Fabric network:
@@ -34,7 +34,7 @@ bash ffn.sh up
 Download `chaincode` script(chaincode.sh):
 
 ```shell
-wget https://github.com/meshplus/bitxhub/raw/master/scripts/quick_start/chaincode.sh
+wget https://raw.githubusercontent.com/meshplus/goduck/master/scripts/quick_start/chaincode.sh
 ```
 
 Copy `crypto-config` and `crypto-configB` folder into the present directory, and run the following commands:
@@ -90,7 +90,7 @@ BitXHub also relies on some small tools, use commands below to install:
 
 ```shell
 cd bitxhub
-git checkout v1.0.0-rc2
+git checkout v1.0.0-rc1
 bash scripts/prepare.sh 
 ```
 
@@ -107,7 +107,7 @@ make cluster
 Download the related script(fabric_pier.sh):
 
 ```shell
-wget https://github.com/meshplus/bitxhub/raw/master/scripts/quick_start/fabric_pier.sh
+wget https://github.com/meshplus/goduck/raw/master/scripts/quick_start/fabric_pier.sh
 ```
 
 Run the following commands to start the pier:
