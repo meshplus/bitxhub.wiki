@@ -20,6 +20,12 @@ bash scripts/prepare.sh
 make build
 ```
 
+编译商业版本bitxhub，需加上TAGS选项（商业版代码仅对有权限的用户开放）：
+
+```bash
+make build TAGS=com
+```
+
 编译完后，会在`bin`目录下生成一个`bitxhub`二进制文件。
 
 使用`version`命令进行验证：
@@ -36,6 +42,12 @@ Golang version: go1.13.8
 
 ```bash
 make install
+```
+
+直接安装商业版本bitxhub，需加上TAGS选项（商业版代码仅对有权限的用户开放）：
+
+```bash
+make install TAGS=com
 ```
 
 ## 启动solo模式bitxhub
